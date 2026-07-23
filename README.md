@@ -1,107 +1,240 @@
-# Real-Time-Intelligent-MPPT-for-Photovoltaic-Systems
-Designed and implemented an embedded intelligent MPPT system using STM32/ESP32 with custom Buck, Boost, and Bidirectional DC–DC converters. Developed Fuzzy Logic and ANN-based MPPT algorithms, benchmarked against P&amp;O, INC, and Hill Climbing, and validated through MATLAB/Simulink and hardware.
-Intelligent MPPT-Based Photovoltaic Energy Conversion System
-Overview
+# Real-Time Intelligent MPPT for Photovoltaic Systems
 
-This project presents the design, simulation, and real-time implementation of an Intelligent Maximum Power Point Tracking (MPPT) based photovoltaic energy conversion system. The system integrates custom-designed power electronic converters, intelligent control algorithms, embedded implementation, and hardware validation to maximize solar energy extraction under varying environmental conditions.
+## Overview
 
-The project was developed as part of an academic research initiative with emphasis on Power Electronics, Embedded Systems, Control Engineering, and Renewable Energy Systems.
+This project presents the design, simulation, and real-time implementation of an **Intelligent Maximum Power Point Tracking (MPPT) based Photovoltaic Energy Conversion System**.
 
-Project Objectives
-Design an efficient photovoltaic energy conversion system.
-Develop intelligent MPPT algorithms for maximum power extraction.
-Build custom power electronic converters.
-Implement real-time embedded control.
-Validate simulation results using hardware.
-Compare intelligent MPPT techniques with conventional algorithms.
-System Architecture
+The complete system integrates custom-designed power electronic converters, intelligent MPPT algorithms, embedded controllers, battery energy storage, and real-time hardware validation. The main objective is to maximize solar power extraction under varying irradiance, temperature, and load conditions.
+
+The project combines **Power Electronics, Embedded Systems, Control Engineering, Intelligent Algorithms, and Renewable Energy Systems**.
+
+---
+
+## Project Description
+
+Designed and implemented an embedded intelligent MPPT system using **STM32 and ESP32** with custom Buck, Boost, and Bidirectional DC–DC converters. Fuzzy Logic and ANN-based MPPT algorithms were implemented in real time and compared with classical methods such as P&O, Incremental Conductance, and Hill Climbing. Additional intelligent and optimization-based methods were evaluated in MATLAB/Simulink. Simulation results were validated through experimental hardware implementation.
+
+---
+
+## Objectives
+
+- Design and fabricate custom power electronic converters.
+- Develop an efficient PV energy conversion system.
+- Implement intelligent MPPT algorithms.
+- Perform real-time control using STM32 and ESP32.
+- Integrate a Battery Energy Storage System.
+- Compare intelligent, optimization-based, and classical MPPT methods.
+- Validate MATLAB/Simulink results using hardware experiments.
+- Improve tracking efficiency and reduce steady-state oscillations.
+
+---
+
+## System Architecture
 
 The complete system consists of:
 
-Dual Photovoltaic (PV) Arrays
-Buck Converter
-Boost Converter
-Bidirectional DC–DC Converter
-Battery Energy Storage System (BESS)
-Common DC Bus
-Embedded Controller (STM32 / ESP32)
-Voltage & Current Sensing Circuitry
-PWM-Based Converter Control
-Key Features
-Custom-designed Buck Converter
-Custom-designed Boost Converter
-Custom-designed Bidirectional DC–DC Converter
-Real-time MPPT implementation
-Intelligent Controller Design
-Battery Energy Storage Integration
-Embedded Control using STM32 & ESP32
-MATLAB/Simulink Simulation
-Experimental Hardware Validation
-Intelligent MPPT Algorithms
+- Dual Photovoltaic Arrays
+- Buck Converter
+- Boost Converter
+- Bidirectional DC–DC Converter
+- Battery Energy Storage System
+- Common DC Bus
+- STM32 and ESP32 Controllers
+- Voltage and Current Sensors
+- MOSFET Gate Driver Circuits
+- PWM-Based Converter Control
+- Load and Power Measurement System
 
-Implemented:
+---
 
-Fuzzy Logic MPPT
-Artificial Neural Network (ANN) MPPT
+## Power Converter Design
 
-Compared Against:
+The following converters were designed, fabricated, and experimentally tested:
 
-Perturb & Observe (P&O)
-Incremental Conductance (INC)
-Hill Climbing
+### Buck Converter
 
-Performance metrics evaluated:
+Used to step down the PV voltage and regulate power supplied to the connected load or battery.
 
-Tracking Efficiency
-Convergence Speed
-Dynamic Response
-Steady-State Oscillation
-Energy Harvesting Performance
-Embedded Implementation
+### Boost Converter
 
-The intelligent MPPT controllers were implemented on embedded hardware using:
+Used to increase the PV voltage and maintain the required DC-link voltage.
 
-STM32
-ESP32
-Embedded C
+### Bidirectional DC–DC Converter
 
-Real-time implementation includes:
+Used to control battery charging and discharging according to PV generation and load demand.
 
-ADC-based voltage sensing
-ADC-based current sensing
-PWM generation
-Closed-loop converter control
-Real-time MPPT execution
-Software Tools
-MATLAB
-Simulink
-Embedded C
-STM32CubeIDE
-Arduino IDE (ESP32)
-Hardware Components
-STM32 Development Board
-ESP32 Development Board
-Buck Converter
-Boost Converter
-Bidirectional DC–DC Converter
-MOSFET Driver Circuit
-Current Sensor
-Voltage Sensor
-Battery Energy Storage System
-Photovoltaic Panels
-Project Workflow
-Design power electronic converters.
-Develop MATLAB/Simulink models.
-Implement intelligent MPPT algorithms.
-Perform simulation under varying irradiance and temperature.
-Implement controllers on STM32/ESP32.
-Integrate sensing and PWM control.
-Validate simulation through hardware experiments.
-Compare intelligent and conventional MPPT techniques.
-Results
-Successfully designed and fabricated Buck, Boost, and Bidirectional DC–DC converters.
-Developed intelligent Fuzzy Logic and ANN-based MPPT controllers.
-Achieved real-time embedded implementation on STM32 and ESP32.
-Successfully validated MATLAB/Simulink results through hardware implementation.
-Demonstrated improved tracking performance compared to conventional MPPT algorithms under dynamic operating conditions.
-compare all those Hybrid methods with classical methods and proved the increase in efficiency 
+The converter development process included:
+
+- Converter topology selection
+- Inductor and capacitor calculation
+- Switching-frequency selection
+- Semiconductor selection
+- MOSFET gate-driver integration
+- Protection and sensing circuits
+- Hardware fabrication
+- Experimental testing
+
+---
+
+## MPPT Algorithms
+
+### Real-Time Hardware Implementation
+
+The following intelligent MPPT algorithms were implemented on STM32 and ESP32:
+
+- Fuzzy Logic Control
+- Artificial Neural Network
+
+### Simulation and Comparative Analysis
+
+The following advanced methods were evaluated in MATLAB/Simulink:
+
+- Fuzzy Logic Control
+- Artificial Neural Network
+- Genetic Algorithm
+- GNA-Based Optimization
+- Model Predictive Control
+
+### Classical MPPT Methods
+
+The intelligent and optimization-based methods were compared against:
+
+- Perturb and Observe
+- Incremental Conductance
+- Hill Climbing
+
+---
+
+## Embedded Implementation
+
+The embedded control system performs:
+
+- Real-time PV voltage acquisition
+- Real-time PV current acquisition
+- ADC sampling
+- Sensor calibration and scaling
+- Power calculation
+- MPPT algorithm execution
+- PWM duty-cycle generation
+- Closed-loop converter control
+- Battery charge and discharge control
+- Serial monitoring and data logging
+
+### Embedded Platforms
+
+- STM32
+- ESP32
+
+### Programming Languages
+
+- Embedded C
+- C/C++
+
+---
+
+## Simulation
+
+The complete system was modeled using **MATLAB/Simulink** before hardware implementation.
+
+The simulation includes:
+
+- PV array modelling
+- Buck converter modelling
+- Boost converter modelling
+- Bidirectional converter modelling
+- Battery energy storage modelling
+- Load variation
+- Irradiance variation
+- Temperature variation
+- MPPT algorithm implementation
+- Converter control
+- Performance comparison
+
+---
+
+## Performance Evaluation
+
+The MPPT algorithms were compared using the following performance indicators:
+
+| Performance Metric | Description |
+|---|---|
+| Tracking Efficiency | Ability to extract the maximum available PV power |
+| Convergence Time | Time required to reach the maximum power point |
+| Dynamic Response | Response under changing irradiance and temperature |
+| Steady-State Oscillation | Power oscillations around the maximum power point |
+| Tracking Accuracy | Difference between extracted and theoretical maximum power |
+| Energy Harvesting | Total energy extracted over the test duration |
+| Computational Complexity | Processing requirement for embedded implementation |
+
+---
+
+## Experimental Validation
+
+The simulation results were validated through real-time hardware experiments.
+
+The validation process included:
+
+1. Testing each converter independently.
+2. Calibrating voltage and current sensors.
+3. Verifying ADC measurements.
+4. Generating PWM signals using the microcontroller.
+5. Implementing the MPPT algorithms.
+6. Operating the converters under varying conditions.
+7. Recording voltage, current, power, and duty cycle.
+8. Comparing experimental and simulation results.
+9. Benchmarking intelligent methods against classical methods.
+
+---
+
+## Results
+
+- Successfully designed and fabricated Buck, Boost, and Bidirectional DC–DC converters.
+- Developed a complete PV and battery energy-management system.
+- Implemented Fuzzy Logic and ANN-based MPPT algorithms in real time.
+- Implemented ADC-based sensing, PWM generation, and converter control.
+- Validated MATLAB/Simulink results using hardware experiments.
+- Compared intelligent, optimization-based, and classical MPPT methods.
+- Observed faster convergence and reduced steady-state oscillations using intelligent MPPT techniques.
+- Demonstrated improved tracking efficiency under changing environmental conditions.
+
+> Exact efficiency improvement, convergence time, and oscillation reduction values should be added after final experimental data analysis.
+
+---
+
+## Software and Tools
+
+- MATLAB
+- Simulink
+- STM32CubeIDE
+- Arduino IDE
+- Embedded C
+- C/C++
+- Serial Monitor
+- Digital Oscilloscope
+- Multimeter
+
+---
+
+## Hardware Components
+
+- STM32 Development Board
+- ESP32 Development Board
+- Photovoltaic Panels
+- Battery Energy Storage System
+- MOSFETs
+- MOSFET Gate Drivers
+- Inductors
+- Capacitors
+- Diodes
+- Voltage Sensors
+- Current Sensors
+- Buck Converter
+- Boost Converter
+- Bidirectional DC–DC Converter
+- Load Bank
+- Oscilloscope
+- DC Power Supply
+
+---
+
+
