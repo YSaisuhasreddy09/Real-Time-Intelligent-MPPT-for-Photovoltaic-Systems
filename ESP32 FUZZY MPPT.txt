@@ -1,0 +1,208 @@
+// ================= ESP32 FUZZY MPPT CODE ================= // 
+
+// ADC pins
+#define VPV_PIN 34
+#define IPV_PIN 35
+
+// PWM output pin
+#define PWM_PIN 2
+
+// PWM settings
+#define PWM_CHANNEL 0
+#define PWM_FREQ 15000
+#define PWM_RESOLUTION 10   // 10-bit PWM: 0 to 1023
+
+// ADC settings
+#define ADC_MAX 4095.0
+#define ADC_REF 3.3
+
+// Sensor scaling
+// Change these according to your voltage/current sensor
+float voltageScale = 50.0;   // example: 3.3V ADC = 50V PV
+float currentScale = 10.0;   // example: 3.3V ADC = 10A PV
+
+// MPPT variables
+float Vpv = 0;
+float Ipv = 0;
+float Ppv = 0;
+
+float Vprev = 0;
+float Pprev = 0;
+
+float E = 0;
+float CE = 0;
+float Eprev = 0;
+
+float duty = 0.50;   // starting duty
+float dutyMin = 0.10;
+float dutyMax = 0.90;
+
+// Fuzzy output gain
+float stepSize = 0.01;
+
+// ===========================================================
+
+void setup() {
+  Serial.begin(115200);
+
+  analogReadResolution(12);
+
+  ledcSetup(PWM_CHANNEL, PWM_FREQ, PWM_RESOLUTION);
+  ledcAttachPin(PWM_PIN, PWM_CHANNEL);
+
+  setDuty(duty);
+
+  Serial.println("ESP32 Fuzzy Logic MPPT Started");
+}
+
+// ===========================================================
+
+void loop() {
+
+  Vpv = readVoltage();
+  Ipv = readCurrent();
+  Ppv = Vpv * Ipv;
+
+  float dV = Vpv - Vprev;
+  float dP = Ppv - Pprev;
+
+  if (abs(dV) < 0.001) {
+    E = 0;
+  } else {
+    E = dP / dV;
+  }
+
+  CE = E - Eprev;
+
+  float fuzzyOutput = fuzzyMPPT(E, CE);
+
+  duty = duty + fuzzyOutput * stepSize;
+
+  if (duty > dutyMax) duty = dutyMax;
+  if (duty < dutyMin) duty = dutyMin;
+
+  setDuty(duty);
+
+  Vprev = Vpv;
+  Pprev = Ppv;
+  Eprev = E;
+
+  Serial.print("V = ");
+  Serial.print(Vpv);
+  Serial.print(" V | I = ");
+  Serial.print(Ipv);
+  Serial.print(" A | P = ");
+  Serial.print(Ppv);
+  Serial.print(" W | Duty = ");
+  Serial.println(duty);
+
+  delay(50);
+}
+
+// ===========================================================
+// Read PV Voltage
+// ===========================================================
+
+float readVoltage() {
+  int adcValue = analogRead(VPV_PIN);
+  float adcVoltage = (adcValue / ADC_MAX) * ADC_REF;
+  float realVoltage = adcVoltage * voltageScale;
+  return realVoltage;
+}
+
+// ===========================================================
+// Read PV Current
+// ===========================================================
+
+float readCurrent() {
+  int adcValue = analogRead(IPV_PIN);
+  float adcVoltage = (adcValue / ADC_MAX) * ADC_REF;
+  float realCurrent = adcVoltage * currentScale;
+  return realCurrent;
+}
+
+// ===========================================================
+// Apply PWM duty
+// ===========================================================
+
+void setDuty(float dutyValue) {
+  int pwmValue = dutyValue * 1023;
+  ledcWrite(PWM_CHANNEL, pwmValue);
+}
+
+// ===========================================================
+// Fuzzy Logic MPPT Controller
+// Inputs: E and CE
+// Output: duty correction direction
+// ===========================================================
+
+float fuzzyMPPT(float e, float ce) {
+
+  int E_state = fuzzify(e);
+  int CE_state = fuzzify(ce);
+
+  int ruleOutput = fuzzyRules(E_state, CE_state);
+
+  return defuzzify(ruleOutput);
+}
+
+// ===========================================================
+// Fuzzification
+// NB = -2, NS = -1, ZE = 0, PS = 1, PB = 2
+// ===========================================================
+
+int fuzzify(float x) {
+
+  if (x < -0.5) {
+    return -2;   // NB
+  }
+  else if (x >= -0.5 && x < -0.1) {
+    return -1;   // NS
+  }
+  else if (x >= -0.1 && x <= 0.1) {
+    return 0;    // ZE
+  }
+  else if (x > 0.1 && x <= 0.5) {
+    return 1;    // PS
+  }
+  else {
+    return 2;    // PB
+  }
+}
+
+// ===========================================================
+// Fuzzy rule table
+// Rows = E, Columns = CE
+// NB=-2, NS=-1, ZE=0, PS=1, PB=2
+// ===========================================================
+
+int fuzzyRules(int e, int ce) {
+
+  int ruleTable[5][5] = {
+    {  2,  2,  1,  1,  0 },   // E = NB
+    {  2,  1,  1,  0, -1 },   // E = NS
+    {  1,  1,  0, -1, -1 },   // E = ZE
+    {  1,  0, -1, -1, -2 },   // E = PS
+    {  0, -1, -1, -2, -2 }    // E = PB
+  };
+
+  int row = e + 2;
+  int col = ce + 2;
+
+  return ruleTable[row][col];
+}
+
+// ===========================================================
+// Defuzzification
+// ===========================================================
+
+float defuzzify(int fuzzyValue) {
+
+  if (fuzzyValue == -2) return -1.0;   // decrease duty fast
+  if (fuzzyValue == -1) return -0.5;   // decrease duty slow
+  if (fuzzyValue == 0)  return 0.0;    // no change
+  if (fuzzyValue == 1)  return 0.5;    // increase duty slow
+  if (fuzzyValue == 2)  return 1.0;    // increase duty fast
+
+  return 0.0;
+}
